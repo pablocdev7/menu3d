@@ -57,6 +57,7 @@ function CartaPublica({ carta }: { carta: Carta }) {
       {hoja?.tipo === "info" && (
         <Hoja
           etiqueta={`Ingredientes y alérgenos de ${hoja.plato.nombre}`}
+          titulo={hoja.plato.nombre}
           alturaInicial="media"
           alCerrar={cerrarHoja}
         >
@@ -67,6 +68,7 @@ function CartaPublica({ carta }: { carta: Carta }) {
       {hoja?.tipo === "carta" && (
         <Hoja
           etiqueta="Carta completa"
+          titulo="Carta"
           alturaInicial="completa"
           alCerrar={cerrarHoja}
         >

@@ -42,12 +42,12 @@ negro puro y el vidrio queda solo en la cabecera y en las hojas.
 │ Entradas  Para compartir  Pr…│  pestañas     ┘ de vidrio oscuro
 │ ‾‾‾‾‾‾‾‾                     │  indicador de 2px
 │ ┌──────────────────────────┐ │
-│ │                          │ │  tarjeta de video: 8px por lado, radio 24px,
-│ │          video           │ │  alto = min(ancho × 1,5, espacio libre)
+│ │                          │ │  tarjeta de video: --margen por lado, radio
+│ │          video           │ │  24px, se lleva todo el alto libre
 │ │                          │ │
 │ └──────────────────────────┘ │
 │ Bife de chorizo a la brasa   │  nombre (2 líneas máx.)
-│ $ 26.000                     │  precio en el color del local
+│ $ 26.000                     │  precio en blanco (el color es para tocar)
 │ De la casa · Sin TACC        │  etiquetas (1 renglón)
 │ Descripción en dos líneas…   │  descripción (2 líneas máx.)
 │ Ingredientes y alérgenos     │  abre la HojaInfo
@@ -60,9 +60,12 @@ negro puro y el vidrio queda solo en la cabecera y en las hojas.
   desliza con `transform` y la activa se centra con `scrollIntoView`. Los bordes se
   funden con `mask-image` en lugar de cortar el texto.
 - **Un plato por pantalla** con `scroll-snap` vertical. La tarjeta es el único
-  elemento elástico: el texto no pasa de ~176px y la tarjeta se lleva el resto. Si la
-  pantalla es baja, se achica la tarjeta (el video se recorta con `object-fit: cover`)
-  y el texto queda entero.
+  elemento elástico: el texto no pasa de ~196px y la tarjeta se lleva el resto, así
+  no queda aire abajo. El video se recorta con `object-fit: cover` y el texto queda
+  entero.
+- **Grilla:** un solo margen horizontal, `--margen` (16px), para la barra, las
+  pestañas, la tarjeta, el texto y el encabezado de las hojas. Los espacios
+  verticales van en múltiplos de 4.
 - **Texto sin velo:** va sobre negro, así que no necesita velo ni vidrio para leerse.
 
 ## La clase `.vidrio`
@@ -88,21 +91,25 @@ Se configura con variables, así cada superficie usa la misma clase con otro tin
 
 ## Dónde se cambia cada cosa
 
-| Qué                                    | Dónde                                                |
-| -------------------------------------- | ---------------------------------------------------- |
-| Color del local (único acento)         | `local.marca.colorPrincipal` en la carta             |
-| Variantes legibles del color           | `logica/color.ts` (`--tint-claro`, `--tint-oscuro`)  |
-| Nombre y logo del local en la cabecera | `local.nombre` y `local.marca.logoUrl` en la carta   |
-| Vidrio oscuro de la cabecera           | `--vidrio-cabecera`                                  |
-| Alto de la barra y de las pestañas     | `--alto-barra` y `--alto-pestanas`                   |
-| Fundido de los bordes de las pestañas  | `--fundido-pestanas`                                 |
-| Indicador de la pestaña activa         | `.indicador` y `--duracion-indicador` (300ms)        |
-| Margen y radio de la tarjeta de video  | `--margen-tarjeta` y `--radio-tarjeta`               |
-| Proporción máxima de la tarjeta (2:3)  | el `× 1.5` del `flex` de `.tarjeta`                  |
-| Líneas del nombre y de la descripción  | `line-clamp` en `.reel-nombre` y `.reel-descripcion` |
-| Gris del texto secundario              | `--video-secundario`                                 |
-| Tinte de las hojas                     | `--hoja-tinte` (claro y oscuro)                      |
-| Radios y demás tokens                  | `:root` de `src/estilos.css`                         |
-| Ancho de la columna en escritorio      | `--columna` (430px desde 768px)                      |
-| Curva y duración de las animaciones    | `--resorte`, `--duracion` y `DURACION_MS`            |
-| Cuándo se cierra o cambia una hoja     | `logica/hoja.ts`                                     |
+| Qué                                      | Dónde                                                |
+| ---------------------------------------- | ---------------------------------------------------- |
+| Color del local (solo en lo que se toca) | `local.marca.colorPrincipal` en la carta             |
+| Variantes legibles del color             | `logica/color.ts` (`--tint-claro`, `--tint-oscuro`)  |
+| Nombre y logo del local en la cabecera   | `local.nombre` y `local.marca.logoUrl` en la carta   |
+| Margen horizontal de toda la pantalla    | `--margen` (16px)                                    |
+| Vidrio oscuro de la cabecera             | `--vidrio-cabecera`                                  |
+| Pastilla del botón "Carta"               | `.barra-carta` y `--pastilla-fondo`                  |
+| Alto de la barra y de las pestañas       | `--alto-barra` (44px) y `--alto-pestanas` (40px)     |
+| Espacio entre pestañas y tarjeta         | `--separacion-tarjeta` (12px)                        |
+| Fundido de los bordes de las pestañas    | `--fundido-pestanas`                                 |
+| Indicador de la pestaña activa           | `.indicador` y `--duracion-indicador` (300ms)        |
+| Radio de la tarjeta de video             | `--radio-tarjeta`                                    |
+| Líneas del nombre y de la descripción    | `line-clamp` en `.reel-nombre` y `.reel-descripcion` |
+| Gris del texto secundario                | `--video-secundario`                                 |
+| Tinte de las hojas                       | `--hoja-tinte` (claro y oscuro)                      |
+| Encabezado fijo de las hojas             | `.hoja-encabezado` en CSS y `titulo` de `Hoja`       |
+| Anillo de foco                           | `:focus-visible` y `logica/foco.ts`                  |
+| Radios y demás tokens                    | `:root` de `src/estilos.css`                         |
+| Ancho de la columna en escritorio        | `--columna` (430px desde 768px)                      |
+| Curva y duración de las animaciones      | `--resorte`, `--duracion` y `DURACION_MS`            |
+| Cuándo se cierra o cambia una hoja       | `logica/hoja.ts`                                     |

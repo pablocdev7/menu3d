@@ -8,11 +8,45 @@ import {
   type ReactNode,
 } from "react";
 import {
+  anilloAlDevolverFoco,
+  modalidadDeEvento,
+  type Modalidad,
+} from "../logica/foco.js";
+import {
   DURACION_MS,
   alternarAltura,
   destinoAlSoltar,
+  progresoTitulo,
   type Altura,
 } from "../logica/hoja.js";
+
+// Última forma de uso (teclado o puntero). Se escucha desde que carga el módulo
+// porque el click que abre la hoja ocurre antes de que la hoja exista.
+let modalidad: Modalidad | null = null;
+for (const tipo of ["keydown", "pointerdown"]) {
+  window.addEventListener(
+    tipo,
+    (evento) => {
+      modalidad = modalidadDeEvento(evento.type) ?? modalidad;
+    },
+    { capture: true, passive: true },
+  );
+}
+
+// Devuelve el foco sin anillo si se venía usando mouse o toque. `focusVisible` no
+// existe en todos los navegadores: el atributo lo apaga por CSS hasta el próximo blur.
+function devolverFoco(elemento: HTMLElement) {
+  const conAnillo = anilloAlDevolverFoco(modalidad);
+  if (!conAnillo) {
+    elemento.setAttribute("data-sin-anillo", "");
+    elemento.addEventListener(
+      "blur",
+      () => elemento.removeAttribute("data-sin-anillo"),
+      { once: true },
+    );
+  }
+  elemento.focus({ preventScroll: true, focusVisible: conAnillo });
+}
 
 interface Gesto {
   inicioY: number;
@@ -22,15 +56,19 @@ interface Gesto {
 
 // Hoja inferior estilo iOS: barrita de arrastre, dos alturas (media y completa) y
 // cierre deslizando hacia abajo, tocando afuera, con "Listo" o con Escape.
+// El encabezado (barrita, "Listo" y título grande) queda fijo; solo scrollea la lista.
 // `children` recibe `cerrar` para que el contenido pueda cerrar con animación.
 export function Hoja(props: {
   etiqueta: string;
+  titulo: string;
   alturaInicial: Altura;
   alCerrar: () => void;
   children: (cerrar: () => void) => ReactNode;
 }) {
   const { alCerrar } = props;
   const ref = useRef<HTMLElement>(null);
+  const refContenido = useRef<HTMLDivElement>(null);
+  const refTitulo = useRef<HTMLHeadingElement>(null);
   const gesto = useRef<Gesto | null>(null);
   const huboArrastre = useRef(false);
   const cerrando = useRef(false);
@@ -54,7 +92,25 @@ export function Hoja(props: {
         ? document.activeElement
         : null;
     ref.current?.focus({ preventScroll: true });
-    return () => anterior?.focus({ preventScroll: true });
+    return () => {
+      if (anterior) devolverFoco(anterior);
+    };
+  }, []);
+
+  // El título se achica al scrollear la lista. Escribimos --progreso directo en el
+  // DOM: re-renderizar en cada scroll sería caro.
+  useEffect(() => {
+    const contenido = refContenido.current;
+    const titulo = refTitulo.current;
+    if (!contenido || !titulo) return;
+    const actualizar = () =>
+      titulo.style.setProperty(
+        "--progreso",
+        String(progresoTitulo(contenido.scrollTop)),
+      );
+    actualizar();
+    contenido.addEventListener("scroll", actualizar, { passive: true });
+    return () => contenido.removeEventListener("scroll", actualizar);
   }, []);
 
   const cerrar = useCallback(() => {
@@ -78,7 +134,6 @@ export function Hoja(props: {
   const alBajar = (evento: PointerEvent<HTMLDivElement>) => {
     const hoja = ref.current;
     if (!hoja) return;
-    evento.currentTarget.setPointerCapture(evento.pointerId);
     gesto.current = {
       inicioY: evento.clientY,
       altoInicial: hoja.offsetHeight,
@@ -91,6 +146,9 @@ export function Hoja(props: {
     if (!g) return;
     const delta = evento.clientY - g.inicioY;
     if (!g.movio && Math.abs(delta) < 6) return; // un toque no es un arrastre
+    // Capturamos recién acá: si se captura en el pointerdown, el click de "Listo"
+    // o de la barrita le llega al encabezado y no al botón.
+    if (!g.movio) evento.currentTarget.setPointerCapture(evento.pointerId);
     g.movio = true;
     setArrastrando(true);
     setAltoFijo(
@@ -156,7 +214,7 @@ export function Hoja(props: {
         tabIndex={-1}
       >
         <div
-          className="hoja-asa"
+          className="hoja-encabezado"
           onPointerDown={alBajar}
           onPointerMove={alMover}
           onPointerUp={alSoltar}
@@ -170,11 +228,18 @@ export function Hoja(props: {
           >
             <span className="hoja-barrita" />
           </button>
-          <button type="button" className="hoja-listo" onClick={cerrar}>
-            Listo
-          </button>
+          <div className="hoja-fila">
+            <button type="button" className="hoja-listo" onClick={cerrar}>
+              Listo
+            </button>
+          </div>
+          <h2 ref={refTitulo} className="hoja-titulo">
+            <span>{props.titulo}</span>
+          </h2>
         </div>
-        <div className="hoja-contenido">{props.children(cerrar)}</div>
+        <div ref={refContenido} className="hoja-contenido">
+          {props.children(cerrar)}
+        </div>
       </section>
     </>
   );

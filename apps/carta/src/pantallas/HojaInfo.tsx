@@ -5,13 +5,12 @@ import { capitalizar, infoAlergenos } from "../logica/carta.js";
 export const NOTA_INFO =
   "Imagen ilustrativa. Los alérgenos los informa el local.";
 
-// Contenido de la hoja "Ingredientes y alérgenos".
+// Contenido de la hoja "Ingredientes y alérgenos". El nombre del plato va como
+// título en el encabezado fijo de la Hoja.
 export function HojaInfo({ plato }: { plato: Plato }) {
   const alergenos = infoAlergenos(plato);
   return (
     <>
-      <h2 className="hoja-titulo">{plato.nombre}</h2>
-
       {/* Con varios formatos el reel muestra "desde …": acá van todos los precios. */}
       {plato.formatos.length > 1 && (
         <Grupo titulo="Formatos">

@@ -1,40 +1,17 @@
-import { useEffect, useRef } from "react";
 import type { Plato } from "@menu3d/shared";
 import { Fila, Grupo as GrupoLista } from "../componentes/Lista.js";
 import { Miniatura } from "../componentes/Miniatura.js";
 import { estaAgotado, textoPrecio, type Grupo } from "../logica/carta.js";
-import { progresoTitulo } from "../logica/hoja.js";
 
-// Contenido de la hoja "Ver toda la carta": título grande que se pliega al hacer
-// scroll, lista por categoría con miniaturas y la reseña al final.
+// Contenido de la hoja "Ver toda la carta": lista por categoría con miniaturas y la
+// reseña al final. El título ("Carta") lo pone la Hoja en su encabezado fijo.
 export function HojaCarta(props: {
   grupos: Grupo[];
   linkResenasGoogle: string | undefined;
   alElegirPlato: (plato: Plato) => void;
 }) {
-  const refTitulo = useRef<HTMLHeadingElement>(null);
-
-  // Escribimos --progreso directo en el DOM: re-renderizar en cada scroll sería caro.
-  useEffect(() => {
-    const titulo = refTitulo.current;
-    const contenedor = titulo?.closest(".hoja-contenido");
-    if (!titulo || !(contenedor instanceof HTMLElement)) return;
-    const actualizar = () =>
-      titulo.style.setProperty(
-        "--progreso",
-        String(progresoTitulo(contenedor.scrollTop)),
-      );
-    actualizar();
-    contenedor.addEventListener("scroll", actualizar, { passive: true });
-    return () => contenedor.removeEventListener("scroll", actualizar);
-  }, []);
-
   return (
     <>
-      <h2 ref={refTitulo} className="titulo-plegable">
-        <span>Carta</span>
-      </h2>
-
       {props.grupos.map(({ categoria, platos }) => (
         <GrupoLista key={categoria.id} titulo={categoria.nombre}>
           {platos.map((plato) => (

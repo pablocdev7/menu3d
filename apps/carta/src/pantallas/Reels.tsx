@@ -132,8 +132,9 @@ function PestanasCategorias(props: {
   const refIndicador = useRef<HTMLSpanElement>(null);
   const { activa } = props;
 
-  // El indicador mide 1px y lo llevamos con transform (posición y escala) hasta el
-  // texto de la activa: así la animación corre en CSS y no recalcula el layout.
+  // El indicador va con translateX y toma el ancho del texto de la activa. Con
+  // scaleX se deformarían los extremos redondeados; el width de un elemento absoluto
+  // de 2px no afecta a nadie más.
   useLayoutEffect(() => {
     const ubicar = () => {
       const indicador = refIndicador.current;
@@ -141,7 +142,8 @@ function PestanasCategorias(props: {
         '[aria-current="true"] > span',
       );
       if (!indicador || !texto) return;
-      indicador.style.transform = `translateX(${texto.offsetLeft}px) scaleX(${texto.offsetWidth})`;
+      indicador.style.transform = `translateX(${texto.offsetLeft}px)`;
+      indicador.style.width = `${texto.offsetWidth}px`;
     };
     ubicar();
     window.addEventListener("resize", ubicar);
@@ -182,8 +184,8 @@ function IconoLista() {
     <svg
       className="icono"
       viewBox="0 0 20 20"
-      width="20"
-      height="20"
+      width="16"
+      height="16"
       aria-hidden="true"
     >
       <g fill="currentColor">
