@@ -1,0 +1,36 @@
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.titulo {
+  margin: 0;
+  font: var(--texto-titulo-grande);
+  letter-spacing: var(--tracking-titulos);
+}
+
+.subtitulo {
+  margin: 6px 0 0;
+  font: var(--texto-cuerpo);
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 767.98px) {
+  .titulo {
+    margin: 0 var(--esp-1);
+    font: var(--texto-titulo-grande-movil);
+    letter-spacing: var(--tracking-titulos);
+  }
+
+  .subtitulo {
+    margin: 2px var(--esp-1) 0;
+    font: var(--texto-cuerpo-chico);
+  }
+
+  .soloEscritorio {
+    display: none;
+  }
+}

@@ -13,6 +13,7 @@ Carta digital por QR con video por plato y métricas para restaurantes.
 - Verificación por defecto: pnpm typecheck y pnpm test. Respondé "OK" o solo los errores.
 - Nada de capturas, mediciones ni Playwright salvo que se pida.
 - Respuestas cortas: qué cambió y qué archivos tocaste, sin repetir código.
+- En Windows no uses python ni python3 (es un alias de la Store y se cuelga). Para editar, usá las herramientas de edición; para scripts, node o tsx.
 
 ## Stack
 pnpm monorepo · TypeScript · Zod · Vitest · Cloudflare Workers + Hono · D1 + Drizzle · R2 · Tinybird · React + Vite.

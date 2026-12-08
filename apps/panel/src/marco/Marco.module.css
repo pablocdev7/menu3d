@@ -1,0 +1,65 @@
+.marco {
+  display: flex;
+  min-height: 100dvh;
+}
+
+/* Escritorio: padding 44/48 y ancho máximo de 1100px. */
+.contenido {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--esp-5);
+  min-width: 0;
+  max-width: var(--ancho-maximo-contenido);
+  padding: var(--esp-pagina-escritorio);
+}
+
+.contenido:focus {
+  outline: none;
+}
+
+.saltar {
+  position: absolute;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 20;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-sm);
+  background: var(--color-superficie);
+  color: var(--color-marca);
+  font: var(--texto-cuerpo-fuerte);
+  transform: translateY(-200%);
+}
+
+.saltar:focus-visible {
+  transform: none;
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  min-height: 100dvh;
+  padding: var(--esp-4);
+  text-align: center;
+}
+
+.estadoTitulo {
+  font: var(--texto-titulo-tarjeta);
+}
+
+.estadoDetalle {
+  font: var(--texto-cuerpo);
+  color: var(--color-texto-secundario);
+}
+
+/* Celular: 16px de margen y lugar abajo para la barra de pestañas. */
+@media (max-width: 767.98px) {
+  .contenido {
+    gap: var(--esp-3);
+    padding: 60px var(--esp-pagina-movil)
+      calc(var(--pestanas-alto) + env(safe-area-inset-bottom) + var(--esp-4));
+  }
+}

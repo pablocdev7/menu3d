@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Carta — celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F2F7}
+a{color:#8E2A3B}a:hover{color:#6E1F2D}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #8E2A3B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 60px 16px 8px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0 4px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Carta</h1>
+<label for="buscar-m" style="position: absolute; left: -9999px">Buscar plato</label>
+<div style="display: flex; align-items: center; gap: 6px; height: 36px; border-radius: 10px; background: #E3E3E8; padding: 0 10px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>
+<input id="buscar-m" type="search" placeholder="Buscar" style="flex: 1; border: 0; background: transparent; font-family: inherit; font-size: 16px; color: #1C1C1E; outline: none">
+</div>
+
+<sc-for list="{{secciones}}" as="sec" hint-placeholder-count="3">
+<section>
+<h2 style="margin: 0 0 4px 16px; font-size: 13px; font-weight: 400; color: #6E6E73">{{sec.nombre}}</h2>
+<div style="background: #FFFFFF; border-radius: 12px; padding-left: 12px">
+<sc-for list="{{sec.platos}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; height: 54px; padding-right: 12px; border-top: {{p.linea}}">
+<span style="width: 34px; height: 34px; border-radius: 8px; background: {{p.tono}}; flex-shrink: 0; opacity: {{p.opacidad}}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: {{p.opacidad}}">{{p.nombre}}</span><span style="font-size: 12px; color: {{p.notaColor}}">{{p.nota}}</span></span>
+<button type="button" aria-label="Editar precio de {{p.nombre}}" style="height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: {{p.precioFondo}}; color: {{p.precioColor}}; font-family: inherit; font-size: 15px">{{p.precio}}</button>
+<button type="button" role="switch" aria-checked="{{p.checked}}" aria-label="Stock de {{p.nombre}}" onClick="{{p.toggle}}" style="width: 51px; height: 31px; border-radius: 16px; border: 0; padding: 0; background: {{p.pista}}; position: relative; flex-shrink: 0; cursor: pointer"><span style="position: absolute; top: 2px; left: {{p.perilla}}; width: 27px; height: 27px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.2)"></span></button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</main>
+
+<div style="display: flex; align-items: center; gap: 12px; margin: 0 16px 10px; padding: 8px 8px 8px 16px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 4px 16px rgba(0,0,0,0.08)">
+<span style="flex: 1; font-size: 14px; color: #3A3A3C">{{pendientes}}</span>
+<a href="Movil-Inicio.dc.html" style="height: 36px; padding: 0 16px; border-radius: 18px; background: #8E2A3B; color: #FFFFFF; display: flex; align-items: center; text-decoration: none; font-size: 15px; font-weight: 600">Publicar</a>
+</div>
+<dc-import name="TabBar" activo="carta" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sinStock: { pesca: true } };
+  }
+  renderVals() {
+    var self = this;
+    var inicial = { pesca: true };
+    var datos = [
+      ['Cócteles', [
+        { id: 'negroni', nombre: 'Negroni de la casa', precio: '$ 9.800', tono: '#9B3B2B', cambio: 'Precio cambiado' },
+        { id: 'oldfa', nombre: 'Old Fashioned de yerba', precio: '$ 10.500', tono: '#9A6A2E' },
+        { id: 'spritz', nombre: 'Spritz de pomelo', precio: '$ 8.900', tono: '#D9824B' }
+      ]],
+      ['Para compartir', [
+        { id: 'provo', nombre: 'Provoleta ahumada', precio: '$ 12.400', tono: '#C9A24B' },
+        { id: 'tartar', nombre: 'Tartar de lomo', precio: '$ 16.900', tono: '#8C4A3A' }
+      ]],
+      ['Principales', [
+        { id: 'pesca', nombre: 'Pesca del día', precio: '$ 24.500', tono: '#6F8A96' },
+        { id: 'ojo', nombre: 'Ojo de bife', precio: '$ 31.000', tono: '#6E3B2E' }
+      ]]
+    ];
+    var cambios = 1;
+    var secciones = datos.map(function (s) {
+      return {
+        nombre: s[0],
+        platos: s[1].map(function (p, i) {
+          var off = !!self.state.sinStock[p.id];
+          if (off !== !!inicial[p.id]) cambios++;
+          return {
+            nombre: p.nombre, precio: p.precio, tono: p.tono,
+            nota: off ? 'Sin stock' : (p.cambio || 'En la carta'),
+            notaColor: off ? '#C4372B' : (p.cambio ? '#8E2A3B' : '#6E6E73'),
+            linea: i === 0 ? '0' : '1px solid #E5E5EA',
+            opacidad: off ? '0.45' : '1',
+            precioFondo: p.cambio ? '#F7EEF0' : '#F2F2F7',
+            precioColor: p.cambio ? '#8E2A3B' : '#1C1C1E',
+            checked: off ? 'false' : 'true',
+            pista: off ? '#E5E5EA' : '#34C759',
+            perilla: off ? '2px' : '22px',
+            toggle: function () { var n = Object.assign({}, self.state.sinStock); n[p.id] = !n[p.id]; self.setState({ sinStock: n }); }
+          };
+        })
+      };
+    });
+    return { secciones: secciones, pendientes: cambios === 1 ? '1 cambio sin publicar' : cambios + ' cambios sin publicar' };
+  }
+}
+</script>
+</body>
+</html>

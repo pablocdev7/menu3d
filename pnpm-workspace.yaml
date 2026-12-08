@@ -1,9 +1,12 @@
 packages:
   - "apps/*"
   - "packages/*"
-# Solo esbuild puede correr scripts de build al instalarse
+# Solo estos paquetes pueden correr scripts de build al instalarse
 allowBuilds:
   esbuild: true
+  # workerd: el runtime oficial de Cloudflare que trae wrangler; al instalarse
+  # descarga su binario.
+  workerd: true
 # Solo instala versiones publicadas hace al menos 3 días (4320 minutos)
 minimumReleaseAge: 4320
 # Rechaza versiones que tengan menos evidencia de confianza que las anteriores

@@ -9,6 +9,7 @@ const cartaMinima: Carta = {
     nombre: "El Bodegón",
     marca: { colorPrincipal: "#B5462F" },
     linkResenasGoogle: "https://g.page/r/el-bodegon/review",
+    modoSinStock: "mostrar",
   },
   categorias: [
     { id: "entradas", nombre: "Entradas", orden: 0 },
@@ -49,7 +50,23 @@ describe("CartaSchema", () => {
     expect(CartaSchema.safeParse(carta).success).toBe(true);
   });
 
+  it("acepta modoSinStock 'ocultar'", () => {
+    const resultado = CartaSchema.safeParse(
+      conLocal({ modoSinStock: "ocultar" }),
+    );
+    expect(resultado.data?.local.modoSinStock).toBe("ocultar");
+  });
+
+  it("sin modoSinStock usa 'mostrar' por defecto", () => {
+    const resultado = CartaSchema.safeParse(
+      conLocal({ modoSinStock: undefined }),
+    );
+    expect(resultado.data?.local.modoSinStock).toBe("mostrar");
+  });
+
   it.each([
+    ["modoSinStock desconocido", conLocal({ modoSinStock: "esconder" })],
+    ["modoSinStock booleano", conLocal({ modoSinStock: true })],
     ["version 0", { ...cartaMinima, version: 0 }],
     ["color mal formado", conLocal({ marca: { colorPrincipal: "#12345" } })],
     ["reseñas con http", conLocal({ linkResenasGoogle: "http://g.page/r/x" })],

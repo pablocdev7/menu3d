@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio — celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F2F7}
+a{color:#8E2A3B}a:hover{color:#6E1F2D}
+a:focus-visible,button:focus-visible{outline:2px solid #8E2A3B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<main style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 60px 16px 16px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 4px">
+<div>
+<p style="margin: 0; font-size: 13px; color: #6E6E73">Bar Ámbar, Palermo</p>
+<h1 style="margin: 2px 0 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Buenas noches</h1>
+</div>
+<a href="Movil-Equipo.dc.html" aria-label="Cuenta y equipo" style="width: 36px; height: 36px; border-radius: 18px; background: #C7C7CC; color: #1C1C1E; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; text-decoration: none">LG</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Movil-NuevoPlato.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1C1C1E">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #8E2A3B; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+<span style="font-size: 14px; font-weight: 600">Plato nuevo</span></a>
+<a href="Movil-NuevoPlato.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1C1C1E">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #FF9500; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span>
+<span style="font-size: 14px; font-weight: 600">Corregir un plato</span></a>
+<a href="Movil-Carta.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1C1C1E">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #007AFF; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg></span>
+<span style="font-size: 14px; font-weight: 600">Cambiar precios</span></a>
+<a href="Movil-Carta.dc.html" style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1C1C1E">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #34C759; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+<span style="font-size: 14px; font-weight: 600">Marcar sin stock</span></a>
+</div>
+
+<section style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px 4px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Tus pedidos de platos</h2>
+<sc-for list="{{pedidos}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: {{p.linea}}">
+<span style="width: 42px; height: 42px; border-radius: 10px; background: {{p.tono}}; flex-shrink: 0"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="font-size: 15px; font-weight: 600">{{p.nombre}}</span>
+<span style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px"><sc-for list="{{p.pasos}}" as="s" hint-placeholder-count="4"><span style="height: 4px; border-radius: 2px; background: {{s}}"></span></sc-for></span>
+<span style="font-size: 13px; color: {{p.estadoColor}}">{{p.estado}}</span>
+</span>
+</div>
+</sc-for>
+</section>
+
+<a href="Movil-Datos.dc.html" style="display: block; background: #FFFFFF; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #1C1C1E">
+<span style="display: block; font-size: 17px; font-weight: 700">Hoy en tu carta</span>
+<span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: #3A3A3C">186 personas la abrieron, 12% más que el lunes pasado. Lo más mirado: el Negroni.</span>
+</a>
+</main>
+<dc-import name="TabBar" activo="inicio" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var lleno = '#8E2A3B', vacio = '#E5E5EA', listo = '#34C759';
+    function pasos(n, c) { return [0, 1, 2, 3].map(function (i) { return i < n ? c : vacio; }); }
+    var pedidos = [
+      { nombre: 'Burrata con higos', tono: '#B98A6B', pasos: pasos(2, lleno), estado: 'Creando el video', estadoColor: '#6E6E73', linea: '0' },
+      { nombre: 'Tartar de lomo', tono: '#8C4A3A', pasos: pasos(3, lleno), estado: 'Listo para que lo revises', estadoColor: '#8E2A3B', linea: '1px solid #E5E5EA' },
+      { nombre: 'Old Fashioned de yerba', tono: '#9A6A2E', pasos: pasos(4, listo), estado: 'Publicado ayer', estadoColor: '#248A3D', linea: '1px solid #E5E5EA' }
+    ];
+    return { pedidos: pedidos };
+  }
+}
+</script>
+</body>
+</html>

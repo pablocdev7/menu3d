@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plato nuevo — celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F2F7}
+a{color:#8E2A3B}a:hover{color:#6E1F2D}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #8E2A3B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 54px 8px 8px">
+<a href="Movil-Inicio.dc.html" style="justify-self: start; min-height: 44px; padding: 0 8px; display: flex; align-items: center; text-decoration: none; font-size: 17px">Cancelar</a>
+<h1 style="margin: 0; font-size: 17px; font-weight: 600">Plato nuevo</h1>
+<a href="Movil-Inicio.dc.html" style="justify-self: end; min-height: 44px; padding: 0 8px; display: flex; align-items: center; text-decoration: none; font-size: 17px; font-weight: 600">Enviar</a>
+</header>
+
+<form style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 8px 16px 20px">
+<div role="radiogroup" aria-label="Qué querés pedir" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: #E3E3E8; border-radius: 9px; padding: 2px">
+<sc-for list="{{tipos}}" as="t" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{t.sel}}" onClick="{{t.pick}}" style="height: 30px; border: 0; border-radius: 7px; background: {{t.fondo}}; box-shadow: {{t.sombra}}; color: #1C1C1E; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div>
+<p style="margin: 0 0 6px 16px; font-size: 13px; color: #6E6E73">Fotos del plato</p>
+<div style="display: flex; gap: 8px">
+<label for="fotos-m" style="width: 100px; height: 100px; border-radius: 14px; background: #FFFFFF; border: 1.5px dashed #C7C7CC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #8E2A3B; font-size: 13px; font-weight: 600; cursor: pointer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Agregar</label>
+<input id="fotos-m" type="file" multiple accept="image/*" style="position: absolute; left: -9999px">
+<span style="width: 100px; height: 100px; border-radius: 14px; background: #B98A6B"></span>
+<span style="width: 100px; height: 100px; border-radius: 14px; background: #A3704F"></span>
+</div>
+<p style="margin: 6px 0 0 16px; font-size: 12px; color: #6E6E73">Entre 2 y 5. Sirven las del celular, con luz natural.</p>
+</div>
+
+<div style="background: #FFFFFF; border-radius: 12px; padding-left: 16px">
+<label style="display: flex; align-items: center; height: 46px; padding-right: 16px; font-size: 16px">Nombre<input type="text" value="Burrata con higos" style="flex: 1; text-align: right; border: 0; background: transparent; font-family: inherit; font-size: 16px; color: #6E6E73; outline: none"></label>
+<label style="display: flex; align-items: center; height: 46px; padding-right: 16px; border-top: 1px solid #E5E5EA; font-size: 16px">Sección<span style="flex: 1; text-align: right; color: #6E6E73">Para compartir</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="margin-left: 6px"><polyline points="9 5 16 12 9 19"></polyline></svg></label>
+<label style="display: flex; align-items: center; height: 46px; padding-right: 16px; border-top: 1px solid #E5E5EA; font-size: 16px">Precio<input type="text" value="$ 14.500" style="flex: 1; text-align: right; border: 0; background: transparent; font-family: inherit; font-size: 16px; color: #6E6E73; outline: none"></label>
+</div>
+
+<div>
+<label for="desc-m" style="display: block; margin: 0 0 6px 16px; font-size: 13px; color: #6E6E73">Descripción para el cliente</label>
+<textarea id="desc-m" rows="2" style="width: 100%; box-sizing: border-box; border: 0; border-radius: 12px; background: #FFFFFF; padding: 12px 16px; font-family: inherit; font-size: 16px; line-height: 1.35; color: #1C1C1E; resize: none">Burrata cremosa, higos asados, miel de caña y pan de masa madre.</textarea>
+</div>
+
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="margin: 0 0 6px 16px; padding: 0; font-size: 13px; color: #6E6E73">Alérgenos, los marcás vos</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{alergenos}}" as="a" hint-placeholder-count="6">
+<button type="button" role="checkbox" aria-checked="{{a.sel}}" onClick="{{a.pick}}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid {{a.borde}}; background: {{a.fondo}}; color: {{a.texto}}; font-family: inherit; font-size: 14px; cursor: pointer">{{a.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<a href="Movil-Inicio.dc.html" style="margin-top: auto; height: 50px; border-radius: 14px; background: #8E2A3B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 17px; font-weight: 600">Enviar pedido</a>
+<p style="margin: -8px 0 0; text-align: center; font-size: 12px; color: #6E6E73">Seguís el avance desde Inicio.</p>
+</form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tipo: 'plato', alergenos: { lacteos: true, gluten: true } };
+  }
+  renderVals() {
+    var self = this;
+    var tipos = [['plato', 'Plato'], ['trago', 'Trago'], ['correccion', 'Corrección']].map(function (t) {
+      var sel = self.state.tipo === t[0];
+      return { label: t[1], sel: sel ? 'true' : 'false', fondo: sel ? '#FFFFFF' : 'transparent', sombra: sel ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', pick: function () { self.setState({ tipo: t[0] }); } };
+    });
+    var lista = [['gluten', 'Gluten'], ['lacteos', 'Lácteos'], ['huevo', 'Huevo'], ['frutos', 'Frutos secos'], ['mariscos', 'Mariscos'], ['ninguno', 'Ninguno']];
+    var alergenos = lista.map(function (a) {
+      var sel = !!self.state.alergenos[a[0]];
+      return { label: a[1], sel: sel ? 'true' : 'false', fondo: sel ? '#8E2A3B' : '#FFFFFF', texto: sel ? '#FFFFFF' : '#1C1C1E', borde: sel ? '#8E2A3B' : '#D1D1D6', pick: function () { var n = Object.assign({}, self.state.alergenos); n[a[0]] = !n[a[0]]; self.setState({ alergenos: n }); } };
+    });
+    return { tipos: tipos, alergenos: alergenos };
+  }
+}
+</script>
+</body>
+</html>

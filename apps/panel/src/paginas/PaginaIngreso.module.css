@@ -1,0 +1,7 @@
+.ingreso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--esp-pagina-movil);
+}

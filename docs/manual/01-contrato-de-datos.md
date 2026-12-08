@@ -6,13 +6,54 @@ El contrato es la forma exacta que tiene que tener una carta para que el resto d
 sistema (la app de la carta, la API, las métricas) la pueda usar sin sorpresas.
 Vive en `packages/shared/src` y está escrito con Zod:
 
-| Archivo    | Qué define                                                                  |
-| ---------- | --------------------------------------------------------------------------- |
-| `plato.ts` | `PlatoSchema`, precios, formatos, alérgenos, etiquetas y media              |
-| `marca.ts` | `MarcaSchema`: color principal `#RRGGBB`, portada y logo                    |
-| `carta.ts` | `CartaSchema`: versión, local, categorías y platos, con sus reglas cruzadas |
+| Archivo        | Qué define                                                                  |
+| -------------- | --------------------------------------------------------------------------- |
+| `plato.ts`     | `PlatoSchema`, precios, formatos, etiquetas y media                         |
+| `alergenos.ts` | `AlergenoSchema` (los 14), `ALERGENOS_COMUNES` y `ETIQUETAS_ALERGENO`       |
+| `formatos.ts`  | `PLANTILLAS_FORMATO`: plantillas de formatos de solo lectura para el panel  |
+| `marca.ts`     | `MarcaSchema`: color principal `#RRGGBB`, portada y logo                    |
+| `carta.ts`     | `CartaSchema`: versión, local, categorías y platos, con sus reglas cruzadas |
 
 Todo se exporta desde `index.ts` (`import { CartaSchema } from "@menu3d/shared"`).
+
+## Reglas del contrato v3
+
+**Plato**
+
+- `nombre`: de 1 a 60 caracteres. `descripcion`: hasta 200.
+- `formatos`: de 1 a 6 (`MAX_FORMATOS`), cada uno con `nombre` (1 a 30) y `precio`.
+  Los nombres no se repiten; se comparan sin mayúsculas ni espacios de los
+  costados, así que `"Copa"` y `" copa "` cuentan como repetidos.
+
+**Plantillas de formato** (`PLANTILLAS_FORMATO`, congeladas con `Object.freeze`)
+
+| id                           | Nombre visible                 |
+| ---------------------------- | ------------------------------ |
+| `unidad` (por defecto)       | Unidad                         |
+| `medida-botella`             | Medida / Botella               |
+| `copa-botella`               | Copa / Botella                 |
+| `vaso-jarra`                 | Vaso / Jarra                   |
+| `simple-doble`               | Simple / Doble                 |
+| `x6-x12-x24`                 | x6 / x12 / x24                 |
+| `unidad-media-docena-docena` | Unidad / Media docena / Docena |
+| `chico-mediano-grande`       | Chico / Mediano / Grande       |
+
+Cada una tiene `id`, `nombre` y `formatos` (la lista de nombres). Son solo una
+ayuda: el contrato también acepta formatos escritos a mano.
+`PLANTILLA_FORMATO_POR_DEFECTO` es `"unidad"`.
+
+**Alérgenos**
+
+- `ALERGENOS_COMUNES`: `gluten`, `lacteos`, `huevo`, `frutos_de_cascara` y
+  `crustaceos`, en ese orden.
+- `ETIQUETAS_ALERGENO`: el texto en español de los 14 (`lacteos` → "Lácteos").
+  Es un `Record<Alergeno, string>`, así que si se agrega un alérgeno al enum
+  TypeScript exige su etiqueta.
+
+**Local**
+
+- `modoSinStock`: `"mostrar"` (por defecto) o `"ocultar"`. Decide qué hace la carta
+  con los platos que tienen `disponible: false` (ver el manual 02).
 
 ## La analogía con Java
 

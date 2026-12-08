@@ -1,10 +1,12 @@
 import {
   CartaSchema,
+  ETIQUETAS_ALERGENO,
   formatearPrecio,
   type Alergeno,
   type Carta,
   type Categoria,
   type Etiqueta,
+  type ModoSinStock,
   type Plato,
 } from "@menu3d/shared";
 import { z } from "zod";
@@ -23,6 +25,15 @@ export function cargarCarta(datos: unknown): ResultadoCarta {
     return { ok: false, error: z.prettifyError(resultado.error) };
   }
   return { ok: true, carta: resultado.data };
+}
+
+// Platos que llegan a la pantalla: con "ocultar" se sacan los no disponibles
+// (y agruparPorCategoria ya omite las categorías que quedan vacías).
+export function platosVisibles(
+  platos: readonly Plato[],
+  modo: ModoSinStock,
+): Plato[] {
+  return modo === "ocultar" ? platos.filter((p) => p.disponible) : [...platos];
 }
 
 export interface Grupo {
@@ -50,6 +61,27 @@ export function agruparPorCategoria(
     });
 }
 
+export const MENSAJE_SIN_PLATOS = "Por ahora no hay platos disponibles.";
+export const MENSAJE_SIN_PLATOS_DETALLE = "Consultá al personal.";
+
+export type Pantalla =
+  | { tipo: "error" }
+  | { tipo: "sin-platos" }
+  | { tipo: "carta"; carta: Carta; grupos: Grupo[] };
+
+// Decide qué ve el comensal: error si la carta es inválida, "sin platos" si es
+// válida pero no queda ningún plato visible, y la carta con sus grupos si hay algo.
+export function elegirPantalla(resultado: ResultadoCarta): Pantalla {
+  if (!resultado.ok) return { tipo: "error" };
+  const { carta } = resultado;
+  const grupos = agruparPorCategoria(
+    carta.categorias,
+    platosVisibles(carta.platos, carta.local.modoSinStock),
+  );
+  if (grupos.length === 0) return { tipo: "sin-platos" };
+  return { tipo: "carta", carta, grupos };
+}
+
 // Record<…> obliga a TypeScript a exigir un texto por cada valor del enum.
 const TEXTO_ETIQUETA: Record<Etiqueta, string> = {
   sin_tacc: "Sin TACC",
@@ -67,25 +99,8 @@ export function lineaEtiquetas(etiquetas: readonly Etiqueta[]): string {
   return etiquetas.map(etiquetaLegible).join(" · ");
 }
 
-const TEXTO_ALERGENO: Record<Alergeno, string> = {
-  gluten: "Gluten",
-  crustaceos: "Crustáceos",
-  huevo: "Huevo",
-  pescado: "Pescado",
-  mani: "Maní",
-  soja: "Soja",
-  lacteos: "Lácteos",
-  frutos_de_cascara: "Frutos de cáscara",
-  apio: "Apio",
-  mostaza: "Mostaza",
-  sesamo: "Sésamo",
-  sulfitos: "Sulfitos",
-  altramuces: "Altramuces",
-  moluscos: "Moluscos",
-};
-
 export function alergenoLegible(alergeno: Alergeno): string {
-  return TEXTO_ALERGENO[alergeno];
+  return ETIQUETAS_ALERGENO[alergeno];
 }
 
 // "carne vacuna" → "Carne vacuna", para las filas de ingredientes.
@@ -120,13 +135,13 @@ export function imagenDe(plato: Pick<Plato, "media">): string | null {
   return media.poster ? media.poster : null;
 }
 
-export const TEXTO_AGOTADO = "Hoy no hay";
+export const TEXTO_AGOTADO = "Sin stock";
 
 export function estaAgotado(plato: Pick<Plato, "disponible">): boolean {
   return !plato.disponible;
 }
 
-// Texto del precio en una sola línea: "Hoy no hay" si está agotado, el precio si hay
+// Texto del precio en una sola línea: "Sin stock" si está agotado, el precio si hay
 // un formato, o "desde …" con el más barato (de la misma moneda) si hay varios.
 export function textoPrecio(
   plato: Pick<Plato, "disponible" | "formatos">,

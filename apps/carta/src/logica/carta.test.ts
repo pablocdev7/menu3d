@@ -3,16 +3,20 @@ import type { Categoria, Etiqueta, Plato } from "@menu3d/shared";
 import datosDemo from "../../../../demo/carta.json";
 import {
   MENSAJE_CONSULTAR_ALERGENOS,
+  MENSAJE_SIN_PLATOS,
+  MENSAJE_SIN_PLATOS_DETALLE,
   TEXTO_AGOTADO,
   agruparPorCategoria,
   alergenoLegible,
   capitalizar,
   cargarCarta,
+  elegirPantalla,
   estaAgotado,
   etiquetaLegible,
   imagenDe,
   infoAlergenos,
   lineaEtiquetas,
+  platosVisibles,
   textoPrecio,
 } from "./carta.js";
 
@@ -159,6 +163,107 @@ describe("agruparPorCategoria", () => {
   });
 });
 
+describe("platosVisibles", () => {
+  const platos = [
+    plato("empanada", "entradas"),
+    plato("provoleta", "entradas", { disponible: false }),
+    plato("flan", "postres", { disponible: false }),
+  ];
+  const categorias = [categoria("entradas", 0), categoria("postres", 1)];
+
+  it("con 'mostrar' deja todos, también los sin stock", () => {
+    expect(platosVisibles(platos, "mostrar").map((p) => p.id)).toEqual([
+      "empanada",
+      "provoleta",
+      "flan",
+    ]);
+  });
+
+  it("con 'mostrar' la categoría con todo sin stock sigue apareciendo", () => {
+    const grupos = agruparPorCategoria(
+      categorias,
+      platosVisibles(platos, "mostrar"),
+    );
+    expect(grupos.map((g) => g.categoria.id)).toEqual(["entradas", "postres"]);
+  });
+
+  it("con 'ocultar' saca los no disponibles", () => {
+    expect(platosVisibles(platos, "ocultar").map((p) => p.id)).toEqual([
+      "empanada",
+    ]);
+  });
+
+  it("con 'ocultar' la categoría que queda vacía no aparece", () => {
+    const grupos = agruparPorCategoria(
+      categorias,
+      platosVisibles(platos, "ocultar"),
+    );
+    expect(grupos.map((g) => g.categoria.id)).toEqual(["entradas"]);
+    expect(grupos[0]?.platos.map((p) => p.id)).toEqual(["empanada"]);
+  });
+
+  it("con 'ocultar' y todo sin stock no queda nada", () => {
+    const agotados = platos.map((p) => ({ ...p, disponible: false }));
+    expect(platosVisibles(agotados, "ocultar")).toEqual([]);
+  });
+
+  it("no modifica la lista recibida", () => {
+    const copia = [...platos];
+    platosVisibles(platos, "ocultar").push(plato("extra", "x"));
+    expect(platos).toEqual(copia);
+  });
+});
+
+describe("elegirPantalla", () => {
+  // Carta demo válida con todos los platos sin stock y el modo pedido.
+  const demoAgotada = (modoSinStock: "mostrar" | "ocultar") => {
+    const resultado = cargarCarta(datosDemo);
+    if (!resultado.ok) throw new Error("La demo debería ser válida");
+    const { carta } = resultado;
+    return cargarCarta({
+      ...carta,
+      local: { ...carta.local, modoSinStock },
+      platos: carta.platos.map((p) => ({ ...p, disponible: false })),
+    });
+  };
+
+  it("carta válida con platos: muestra la carta con sus grupos", () => {
+    const pantalla = elegirPantalla(cargarCarta(datosDemo));
+    expect(pantalla.tipo).toBe("carta");
+    if (pantalla.tipo === "carta") {
+      expect(pantalla.grupos[0]?.categoria.nombre).toBe("Entradas");
+    }
+  });
+
+  it("todo sin stock con 'mostrar': sigue mostrando la carta", () => {
+    expect(elegirPantalla(demoAgotada("mostrar")).tipo).toBe("carta");
+  });
+
+  it("todo sin stock con 'ocultar': pantalla sin platos, no la de error", () => {
+    expect(elegirPantalla(demoAgotada("ocultar"))).toEqual({
+      tipo: "sin-platos",
+    });
+  });
+
+  it("carta válida sin ningún plato: pantalla sin platos", () => {
+    const resultado = cargarCarta(datosDemo);
+    if (!resultado.ok) throw new Error("La demo debería ser válida");
+    const vacia = cargarCarta({ ...resultado.carta, platos: [] });
+    expect(elegirPantalla(vacia)).toEqual({ tipo: "sin-platos" });
+  });
+
+  it("carta inválida: pantalla de error", () => {
+    expect(elegirPantalla(cargarCarta({ version: 0 }))).toEqual({
+      tipo: "error",
+    });
+  });
+
+  it("los textos de la pantalla sin platos", () => {
+    expect(MENSAJE_SIN_PLATOS).toBe("Por ahora no hay platos disponibles.");
+    expect(MENSAJE_SIN_PLATOS_DETALLE).toBe("Consultá al personal.");
+  });
+});
+
 describe("textos legibles", () => {
   it.each([
     ["sin_tacc", "Sin TACC"],
@@ -211,11 +316,11 @@ describe("agotados y precio", () => {
     expect(textoPrecio(plato("a1", "x"))).toBe(`$${NBSP}4.500`);
   });
 
-  it("muestra 'Hoy no hay' en lugar del precio si está agotado", () => {
+  it("muestra 'Sin stock' en lugar del precio si está agotado", () => {
     expect(textoPrecio(plato("a1", "x", { disponible: false }))).toBe(
       TEXTO_AGOTADO,
     );
-    expect(TEXTO_AGOTADO).toBe("Hoy no hay");
+    expect(TEXTO_AGOTADO).toBe("Sin stock");
   });
 
   it("con varios formatos muestra 'desde' el más barato", () => {

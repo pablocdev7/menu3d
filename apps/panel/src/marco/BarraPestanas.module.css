@@ -1,0 +1,40 @@
+/* Barra de pestañas del celular (< 768px). Medidas de referencia-html/TabBar.dc.html.
+   84px incluyen el indicador de inicio del iPhone; si el safe-area es mayor, crece. */
+.barra {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  height: max(var(--pestanas-alto), calc(50px + env(safe-area-inset-bottom)));
+  padding: 6px max(var(--esp-1), env(safe-area-inset-right)) 0
+    max(var(--esp-1), env(safe-area-inset-left));
+  border-top: 1px solid var(--color-borde-barra);
+  background: var(--color-barra-pestanas);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 72px;
+  height: 48px;
+  color: var(--color-texto-inactivo);
+  font: var(--texto-pestana);
+  text-decoration: none;
+}
+
+.activo {
+  color: var(--color-marca);
+}
+
+@media (min-width: 768px) {
+  .barra {
+    display: none;
+  }
+}

@@ -1,23 +1,8 @@
 import { z } from "zod";
+import { AlergenoSchema } from "./alergenos.js";
 import { esquemaSlug, esSlugValido } from "./slug.js";
 
-// Los 14 alérgenos de declaración obligatoria.
-export const AlergenoSchema = z.enum([
-  "gluten",
-  "crustaceos",
-  "huevo",
-  "pescado",
-  "mani",
-  "soja",
-  "lacteos",
-  "frutos_de_cascara",
-  "apio",
-  "mostaza",
-  "sesamo",
-  "sulfitos",
-  "altramuces",
-  "moluscos",
-]);
+export const MAX_FORMATOS = 6;
 
 // Etiquetas que se muestran como chips en la carta.
 export const EtiquetaSchema = z.enum([
@@ -50,13 +35,29 @@ const listaSinRepetidos = <T extends z.ZodType>(item: T, que: string) =>
     message: `Hay ${que} repetidos`,
   });
 
+// Normaliza un nombre de formato para comparar: "Copa " y "copa" cuentan como el mismo.
+const claveFormato = (nombre: string) =>
+  nombre.trim().toLocaleLowerCase("es-AR");
+
+// Entre 1 y MAX_FORMATOS, cada uno con su precio y sin nombres repetidos.
+const listaFormatos = z
+  .array(FormatoSchema)
+  .min(1)
+  .max(MAX_FORMATOS)
+  .refine(
+    (formatos) =>
+      new Set(formatos.map((f) => claveFormato(f.nombre))).size ===
+      formatos.length,
+    { message: "Hay formatos con el mismo nombre" },
+  );
+
 export const PlatoSchema = z.object({
   id: z.string().refine(esSlugValido, { message: "Slug inválido" }),
-  nombre: z.string().min(1).max(80),
-  descripcion: z.string().max(300),
+  nombre: z.string().min(1).max(60),
+  descripcion: z.string().max(200),
   categoriaId: esquemaSlug,
   tipo: z.enum(["plato", "bebida"]),
-  formatos: z.array(FormatoSchema).min(1),
+  formatos: listaFormatos,
   ingredientesVisibles: z.array(z.string().min(1).max(40)),
   alergenos: listaSinRepetidos(AlergenoSchema, "alérgenos"),
   alergenosValidadosPorDueno: z.boolean(),
@@ -66,7 +67,6 @@ export const PlatoSchema = z.object({
   media: MediaSchema.optional(),
 });
 
-export type Alergeno = z.infer<typeof AlergenoSchema>;
 export type Etiqueta = z.infer<typeof EtiquetaSchema>;
 export type Precio = z.infer<typeof PrecioSchema>;
 export type Formato = z.infer<typeof FormatoSchema>;

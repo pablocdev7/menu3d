@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Datos — celular</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F2F7}
+a{color:#8E2A3B}a:hover{color:#6E1F2D}
+a:focus-visible,button:focus-visible{outline:2px solid #8E2A3B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 56px 16px 10px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0 4px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Datos</h1>
+<div role="tablist" aria-label="Secciones de datos" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: #E3E3E8; border-radius: 9px; padding: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="height: 30px; border: 0; border-radius: 7px; background: {{t.fondo}}; box-shadow: {{t.sombra}}; font-family: inherit; font-size: 13px; font-weight: 600; color: #1C1C1E; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{verResumen}}" hint-placeholder-val="{{true}}">
+<section style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px">
+<p style="margin: 0; font-size: 13px; color: #6E6E73">Esta semana</p>
+<p style="margin: 2px 0 0; font-size: 20px; font-weight: 700; line-height: 1.25">1.204 personas abrieron tu carta</p>
+<p style="margin: 2px 0 0; font-size: 14px; color: #248A3D">6% más que la semana anterior</p>
+<div style="display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-top: 12px; border-bottom: 1px solid #E5E5EA">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="7"><span style="flex: 1; height: {{b.alto}}; border-radius: 5px 5px 0 0; background: {{b.color}}"></span></sc-for>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 6px">
+<sc-for list="{{barras}}" as="b" hint-placeholder-count="7"><span style="flex: 1; text-align: center; font-size: 11px; color: #6E6E73">{{b.etiqueta}}</span></sc-for>
+</div>
+</section>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 4px 16px">
+<sc-for list="{{ideas}}" as="i" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: {{i.linea}}">
+<span style="width: 9px; height: 9px; border-radius: 5px; margin-top: 6px; background: {{i.color}}; flex-shrink: 0"></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">{{i.titulo}}</span><span style="display: block; margin-top: 1px; font-size: 13px; line-height: 1.4; color: #6E6E73">{{i.texto}}</span></span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{verPlatos}}" hint-placeholder-val="{{false}}">
+<section style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Los que más miran</h2>
+<p style="margin: 2px 0 4px; font-size: 13px; color: #6E6E73">Segundos mirando el video</p>
+<sc-for list="{{ranking}}" as="r" hint-placeholder-count="5">
+<div style="margin-top: 10px"><div style="display: flex; justify-content: space-between; font-size: 15px"><span>{{r.nombre}}</span><span style="color: #6E6E73">{{r.seg}}</span></div><div style="height: 6px; border-radius: 3px; background: #F2F2F7; margin-top: 5px"><div style="height: 6px; border-radius: 3px; width: {{r.ancho}}; background: {{r.color}}"></div></div></div>
+</sc-for>
+</section>
+<section style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">En qué idioma la leen</h2>
+<div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 12px"><span style="width: 71%; background: #8E2A3B"></span><span style="width: 19%; background: #007AFF"></span><span style="width: 10%; background: #FF9500"></span></div>
+<div style="display: flex; gap: 14px; margin-top: 8px; font-size: 13px; color: #3A3A3C"><span>Español 71%</span><span>Inglés 19%</span><span>Portugués 10%</span></div>
+</section>
+</sc-if>
+
+<sc-if value="{{verMatriz}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0 4px; font-size: 14px; line-height: 1.4; color: #6E6E73">Cruza cuánto se pide cada plato con cuánto te deja. Plan Datos Pro.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{cuadrantes}}" as="c" hint-placeholder-count="4">
+<div style="min-height: 150px; box-sizing: border-box; border-radius: 14px; padding: 12px; background: {{c.fondo}}; display: flex; flex-direction: column; gap: 5px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 700; color: {{c.color}}">{{c.nombre}}</h3>
+<p style="margin: 0; font-size: 12px; line-height: 1.35; color: #3A3A3C">{{c.que}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{c.platos}}" as="p" hint-placeholder-count="2"><span style="padding: 2px 8px; border-radius: 8px; background: #FFFFFF; font-size: 11px">{{p}}</span></sc-for></div>
+<p style="margin: auto 0 0; font-size: 12px; font-weight: 600; color: {{c.color}}">{{c.accion}}</p>
+</div>
+</sc-for>
+</div>
+<button type="button" style="height: 46px; border-radius: 14px; border: 0; background: #8E2A3B; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 600">Cargar costos de los platos</button>
+</sc-if>
+</main>
+<dc-import name="TabBar" activo="datos" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'resumen' };
+  }
+  renderVals() {
+    var self = this;
+    var datos = [['L', 186], ['M', 121], ['M', 142], ['J', 168], ['V', 241], ['S', 262], ['D', 84]];
+    var barras = datos.map(function (b) { return { etiqueta: b[0], alto: Math.round(b[1] / 262 * 100) + '%', color: b[1] === 262 ? '#8E2A3B' : '#D9C2C6' }; });
+    var tabs = [['resumen', 'Resumen'], ['platos', 'Platos'], ['matriz', 'Matriz']].map(function (t) {
+      var sel = self.state.tab === t[0];
+      return { label: t[1], sel: sel ? 'true' : 'false', fondo: sel ? '#FFFFFF' : 'transparent', sombra: sel ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', pick: function () { self.setState({ tab: t[0] }); } };
+    });
+    var ranking = [['Negroni de la casa', 72], ['Tartar de lomo', 58], ['Provoleta ahumada', 47], ['Old Fashioned de yerba', 41], ['Ojo de bife', 22]].map(function (r, i) {
+      return { nombre: r[0], seg: r[1] + ' s', ancho: Math.round(r[1] / 72 * 100) + '%', color: i === 0 ? '#8E2A3B' : '#C9A7AD' };
+    });
+    var ideas = [
+      { titulo: 'El Negroni sigue primero', texto: 'Tercera semana como lo más mirado.', color: '#34C759', linea: '0' },
+      { titulo: 'Casi nadie abre el ojo de bife', texto: 'Podés pedir un video nuevo.', color: '#FF9500', linea: '1px solid #E5E5EA' },
+      { titulo: 'Llegan más turistas', texto: 'Las visitas en inglés subieron al 19%.', color: '#007AFF', linea: '1px solid #E5E5EA' }
+    ];
+    var cuadrantes = [
+      { nombre: 'Enigmas', que: 'Dejan plata, pocos los piden.', platos: ['Ojo de bife'], accion: 'Mejor video', fondo: '#EAF3FF', color: '#0056B3' },
+      { nombre: 'Estrellas', que: 'Se piden mucho y dejan plata.', platos: ['Negroni', 'Tartar'], accion: 'Destacarlos', fondo: '#F7EEF0', color: '#8E2A3B' },
+      { nombre: 'Perros', que: 'Se piden poco y dejan poco.', platos: ['Spritz'], accion: 'Rehacer o sacar', fondo: '#FFFFFF', color: '#48484A' },
+      { nombre: 'Caballos', que: 'Se piden mucho, dejan poco.', platos: ['Provoleta'], accion: 'Subir precio', fondo: '#FFF4E5', color: '#8A4B00' }
+    ];
+    var tab = this.state.tab;
+    return { tabs: tabs, barras: barras, ranking: ranking, ideas: ideas, cuadrantes: cuadrantes, verResumen: tab === 'resumen', verPlatos: tab === 'platos', verMatriz: tab === 'matriz' };
+  }
+}
+</script>
+</body>
+</html>

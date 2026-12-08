@@ -6,6 +6,6 @@
   "assets": {
     "directory": "./dist",
     // Cualquier ruta desconocida devuelve index.html y la resuelve la app.
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }

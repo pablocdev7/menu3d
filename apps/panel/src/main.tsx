@@ -1,0 +1,15 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App.js";
+// Primero los tokens, después la base global. El resto va en CSS Modules.
+import "./estilos/tokens.css";
+import "./estilos/base.css";
+
+const raiz = document.getElementById("raiz");
+if (!raiz) throw new Error("Falta el elemento #raiz en index.html");
+
+createRoot(raiz).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

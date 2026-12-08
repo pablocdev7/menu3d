@@ -68,6 +68,18 @@ negro puro y el vidrio queda solo en la cabecera y en las hojas.
   verticales van en múltiplos de 4.
 - **Texto sin velo:** va sobre negro, así que no necesita velo ni vidrio para leerse.
 
+## Platos sin stock
+
+Un plato con `disponible: false` se muestra según `local.modoSinStock`:
+
+- **`"mostrar"`** (por defecto): sigue apareciendo en el reel y en la HojaCarta,
+  apagado, y en lugar del precio dice **"Sin stock"** (`TEXTO_AGOTADO`).
+- **`"ocultar"`**: no aparece ni en el reel ni en la HojaCarta. Si una categoría se
+  queda sin platos, tampoco aparece su pestaña ni su sección.
+
+La lógica es `platosVisibles` en `logica/carta.ts`: `App.tsx` filtra los platos con
+ella antes de `agruparPorCategoria`, que ya omite las categorías vacías.
+
 ## La clase `.vidrio`
 
 Cualquier elemento con `class="vidrio"` se vuelve vidrio: `backdrop-filter`
@@ -113,3 +125,6 @@ Se configura con variables, así cada superficie usa la misma clase con otro tin
 | Ancho de la columna en escritorio        | `--columna` (430px desde 768px)                      |
 | Curva y duración de las animaciones      | `--resorte`, `--duracion` y `DURACION_MS`            |
 | Cuándo se cierra o cambia una hoja       | `logica/hoja.ts`                                     |
+| Mostrar u ocultar platos sin stock       | `local.modoSinStock` en la carta                     |
+| Texto de los platos sin stock            | `TEXTO_AGOTADO` en `logica/carta.ts`                 |
+| Nombres de los alérgenos                 | `ETIQUETAS_ALERGENO` en `packages/shared`            |

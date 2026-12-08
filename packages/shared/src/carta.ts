@@ -9,6 +9,9 @@ export const CategoriaSchema = z.object({
   orden: z.number().int().min(0),
 });
 
+// Qué hace la carta con los platos sin stock: mostrarlos marcados u ocultarlos.
+export const ModoSinStockSchema = z.enum(["mostrar", "ocultar"]);
+
 export const LocalSchema = z.object({
   slug: esquemaSlug,
   nombre: z.string().min(1).max(80),
@@ -19,6 +22,7 @@ export const LocalSchema = z.object({
       message: "El link de reseñas tiene que ser https",
     })
     .optional(),
+  modoSinStock: ModoSinStockSchema.default("mostrar"),
 });
 
 // Agrega un error por cada id repetido, apuntando a su posición en la lista.
@@ -66,4 +70,5 @@ export const CartaSchema = z
 
 export type Categoria = z.infer<typeof CategoriaSchema>;
 export type Local = z.infer<typeof LocalSchema>;
+export type ModoSinStock = z.infer<typeof ModoSinStockSchema>;
 export type Carta = z.infer<typeof CartaSchema>;

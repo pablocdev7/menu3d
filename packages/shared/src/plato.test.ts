@@ -13,6 +13,13 @@ const conPrecio = (centavos: number) =>
     formatos: [{ nombre: "Unidad", precio: { centavos, moneda: "ARS" } }],
   });
 
+// Un formato por nombre, todos con el mismo precio.
+const formatos = (...nombres: string[]) =>
+  nombres.map((nombre) => ({
+    nombre,
+    precio: { centavos: 100000, moneda: "ARS" },
+  }));
+
 describe("PlatoSchema", () => {
   it("acepta un plato válido mínimo", () => {
     expect(PlatoSchema.safeParse(platoMinimo).success).toBe(true);
@@ -48,8 +55,39 @@ describe("PlatoSchema", () => {
     expect(PlatoSchema.safeParse(plato).success).toBe(true);
   });
 
+  it("acepta nombre de 60 y descripción de 200 (los máximos)", () => {
+    const plato = conCambios({
+      nombre: "x".repeat(60),
+      descripcion: "x".repeat(200),
+    });
+    expect(PlatoSchema.safeParse(plato).success).toBe(true);
+  });
+
+  it("acepta 6 formatos, incluso escritos a mano", () => {
+    const plato = conCambios({
+      formatos: formatos("A", "B", "C", "D", "E", "Porción del chef"),
+    });
+    expect(PlatoSchema.safeParse(plato).success).toBe(true);
+  });
+
   it.each([
     ["precio negativo", conPrecio(-1)],
+    ["nombre de 61", conCambios({ nombre: "x".repeat(61) })],
+    ["descripción de 201", conCambios({ descripcion: "x".repeat(201) })],
+    [
+      "7 formatos",
+      conCambios({ formatos: formatos("1", "2", "3", "4", "5", "6", "7") }),
+    ],
+    [
+      "formatos con nombre repetido",
+      conCambios({ formatos: formatos("Copa", "Copa") }),
+    ],
+    [
+      "formatos repetidos con otra mayúscula o espacios",
+      conCambios({ formatos: formatos("Copa", " copa ") }),
+    ],
+    ["formato sin precio", conCambios({ formatos: [{ nombre: "Vaso" }] })],
+    ["formato con nombre vacío", conCambios({ formatos: formatos("") })],
     ["precio con decimales", conPrecio(1500.5)],
     ["formatos vacío", conCambios({ formatos: [] })],
     ["alérgeno inexistente", conCambios({ alergenos: ["palta"] })],

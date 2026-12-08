@@ -5,7 +5,8 @@
     "nombre": "Brasa & Copa",
     "marca": {
       "colorPrincipal": "#7A1E2C"
-    }
+    },
+    "modoSinStock": "mostrar"
   },
   "categorias": [
     {

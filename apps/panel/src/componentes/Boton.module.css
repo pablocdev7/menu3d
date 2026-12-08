@@ -1,0 +1,58 @@
+/* Botón: píldora de 44px en escritorio; 50px con radio 14 en celular. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  height: var(--boton-alto-escritorio);
+  padding: 0 var(--esp-5);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  font: var(--texto-cuerpo-fuerte);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  background: var(--color-control-suave);
+  color: var(--color-texto-deshabilitado);
+}
+
+.principal {
+  background: var(--color-marca);
+  color: var(--color-sobre-marca);
+}
+
+.principal:hover:not(:disabled) {
+  background: var(--color-marca-hover);
+}
+
+.secundario {
+  background: var(--color-control-suave);
+  color: var(--color-texto);
+}
+
+.peligro {
+  background: var(--color-fondo);
+  color: var(--color-peligro);
+}
+
+.texto {
+  padding: 0 var(--esp-3);
+  background: transparent;
+  color: var(--color-marca);
+}
+
+.texto:hover:not(:disabled) {
+  color: var(--color-marca-hover);
+}
+
+@media (max-width: 767.98px) {
+  .boton {
+    height: var(--boton-alto-movil);
+    border-radius: var(--radio-xl);
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio — escritorio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F2F2F7}
+a{color:#8E2A3B}a:hover{color:#6E1F2D}
+a:focus-visible,button:focus-visible{outline:2px solid #8E2A3B;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 860px; display: flex; flex-wrap: wrap; background: #F2F2F7; color: #1C1C1E; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif">
+<dc-import name="Sidebar" activo="inicio" hint-size="232px,860px"></dc-import>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 44px 48px; display: flex; flex-direction: column; gap: 28px; max-width: 1100px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div>
+<p style="margin: 0; font-size: 15px; color: #6E6E73">Lunes 7 de diciembre</p>
+<h1 style="margin: 4px 0 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">Buenas noches, Laura</h1>
+</div>
+<a href="Escritorio-NuevoPlato.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 22px; background: #8E2A3B; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Pedir un plato nuevo</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<a href="Escritorio-NuevoPlato.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; text-decoration: none; color: #1C1C1E; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #8E2A3B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">Plato o trago nuevo</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Subí fotos y armamos el video</span></span>
+</a>
+<a href="Escritorio-NuevoPlato.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; text-decoration: none; color: #1C1C1E; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #FF9500; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">Corregir un plato</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Foto, video o descripción</span></span>
+</a>
+<a href="Escritorio-Carta.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; text-decoration: none; color: #1C1C1E; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #007AFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1.5"></circle></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">Cambiar precios</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Se actualizan al instante</span></span>
+</a>
+<a href="Escritorio-Carta.dc.html" style="background: #FFFFFF; border-radius: 18px; padding: 16px; text-decoration: none; color: #1C1C1E; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #34C759; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><line x1="6" y1="6" x2="18" y2="18"></line></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">Marcar sin stock</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6E6E73">Se oculta de la carta</span></span>
+</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section style="flex: 3 1 420px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 20px 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Tus pedidos de platos</h2><span style="font-size: 13px; color: #6E6E73">Recibido, video, tu revisión, publicado</span></div>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0">
+<sc-for list="{{pedidos}}" as="p" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #E5E5EA">
+<span style="width: 52px; height: 52px; border-radius: 12px; background: {{p.tono}}; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><polygon points="7 4 20 12 7 20"></polygon></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; gap: 8px; align-items: baseline"><span style="font-size: 15px; font-weight: 600">{{p.nombre}}</span><span style="font-size: 13px; color: #6E6E73">{{p.tipo}}</span></span>
+<span style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 320px">
+<sc-for list="{{p.pasos}}" as="s" hint-placeholder-count="4"><span style="height: 5px; border-radius: 3px; background: {{s}}"></span></sc-for>
+</span>
+<span style="font-size: 13px; color: {{p.estadoColor}}">{{p.estado}}</span>
+</span>
+<sc-if value="{{p.accion}}" hint-placeholder-val="{{false}}"><a href="Escritorio-NuevoPlato.dc.html" style="height: 34px; padding: 0 16px; border-radius: 17px; background: #F2E6E8; color: #8E2A3B; display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 600">Revisar</a></sc-if>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<a href="Escritorio-Datos.dc.html" style="display: block; background: #FFFFFF; border-radius: 20px; padding: 20px 22px; text-decoration: none; color: #1C1C1E">
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 700">Hoy en tu carta</span><span style="font-size: 14px; color: #8E2A3B; font-weight: 600">Ver datos</span></span>
+<span style="display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: #3A3A3C">186 personas la abrieron, 12% más que el lunes pasado. Lo más mirado: el Negroni.</span>
+</a>
+<a href="Escritorio-Carta.dc.html" style="display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border-radius: 20px; padding: 18px 22px; text-decoration: none; color: #1C1C1E">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: #FF9500; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="7" x2="12" y2="13"></line><line x1="12" y1="17" x2="12" y2="17.01"></line></svg></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">Pesca del día sin stock</span><span style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: #6E6E73">23 personas la abrieron hoy. Si volvió a entrar, activala en Carta.</span></span>
+</a>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var lleno = '#8E2A3B', vacio = '#E5E5EA', listo = '#34C759';
+    function pasos(n, c) { return [0, 1, 2, 3].map(function (i) { return i < n ? c : vacio; }); }
+    var pedidos = [
+      { nombre: 'Burrata con higos', tipo: 'Plato nuevo', tono: '#B98A6B', pasos: pasos(2, lleno), estado: 'Estamos creando el video. Enviado hoy a las 15:20.', estadoColor: '#6E6E73', accion: false },
+      { nombre: 'Tartar de lomo', tipo: 'Corrección de foto', tono: '#8C4A3A', pasos: pasos(3, lleno), estado: 'Listo para que lo revises antes de publicarlo.', estadoColor: '#8E2A3B', accion: true },
+      { nombre: 'Old Fashioned de yerba', tipo: 'Trago nuevo', tono: '#9A6A2E', pasos: pasos(4, listo), estado: 'Publicado en tu carta ayer.', estadoColor: '#248A3D', accion: false }
+    ];
+    var datos = [20, 34, 58, 100, 82, 47, 22, 9];
+    var horas = datos.map(function (d) { return { alto: d + '%', color: d === 100 ? '#8E2A3B' : '#D9C2C6' }; });
+    var top = [
+      { nombre: 'Negroni de la casa', dato: '41 veces' },
+      { nombre: 'Tartar de lomo', dato: '33 veces' },
+      { nombre: 'Provoleta ahumada', dato: '29 veces' }
+    ];
+    return { pedidos: pedidos };
+  }
+}
+</script>
+</body>
+</html>

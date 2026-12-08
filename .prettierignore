@@ -1,3 +1,7 @@
 pnpm-lock.yaml
 CLAUDE.md
 .claude/
+# Material de diseño: se guarda tal cual lo entrega diseño
+docs/diseno/
+# Copia exacta de docs/diseno/panel/tokens/tokens.css
+apps/panel/src/estilos/tokens.css

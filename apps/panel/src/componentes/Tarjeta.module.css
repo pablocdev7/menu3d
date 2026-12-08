@@ -1,0 +1,23 @@
+/* Tarjeta blanca, sin borde ni sombra. Radio 20 en escritorio, 16 en celular. */
+.tarjeta {
+  background: var(--color-superficie);
+  border-radius: var(--radio-4xl);
+}
+
+.normal {
+  padding: var(--esp-5) 22px;
+}
+
+.ninguno {
+  padding: 0;
+}
+
+@media (max-width: 767.98px) {
+  .tarjeta {
+    border-radius: var(--radio-2xl);
+  }
+
+  .normal {
+    padding: 14px var(--esp-4);
+  }
+}
