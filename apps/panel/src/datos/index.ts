@@ -10,10 +10,19 @@ export const adaptador = AdaptadorSchema.parse(import.meta.env.VITE_ADAPTADOR);
 
 export const esDemo = adaptador === "demo";
 
-const ADAPTADORES: Record<typeof adaptador, () => ApiPanel> = {
-  demo: () => crearApiDemo(),
+interface Elegido {
+  api: ApiPanel;
+  // Solo existe con el adaptador demo.
+  restablecerDemo: (() => Promise<void>) | undefined;
+}
+
+const ADAPTADORES: Record<typeof adaptador, () => Elegido> = {
+  demo: () => {
+    const demo = crearApiDemo();
+    return { api: demo, restablecerDemo: () => demo.restablecer() };
+  },
 };
 
-export const api: ApiPanel = ADAPTADORES[adaptador]();
+export const { api, restablecerDemo } = ADAPTADORES[adaptador]();
 
-export type { ApiPanel } from "./puertos.js";
+export type { ApiPanel, CartaConBorrador } from "./puertos.js";

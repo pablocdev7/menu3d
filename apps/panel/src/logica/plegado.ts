@@ -26,7 +26,7 @@ export function guardarPlegado(
 }
 
 // En algunos navegadores, solo leer window.localStorage ya tira error.
-export function almacenDelNavegador(): Almacen | undefined {
+export function almacenDelNavegador(): Storage | undefined {
   try {
     return typeof window === "undefined" ? undefined : window.localStorage;
   } catch {

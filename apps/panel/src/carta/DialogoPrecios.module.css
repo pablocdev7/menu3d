@@ -1,0 +1,33 @@
+.campos {
+  display: flex;
+  flex-direction: column;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: 52px;
+  padding: var(--esp-2) 0;
+}
+
+.fila + .fila {
+  border-top: 1px solid var(--color-separador);
+}
+
+.formato {
+  font: var(--texto-cuerpo-fuerte);
+  color: var(--color-texto);
+}
+
+/* Solo el tamaño: colores y estados (cambiado, inválido) vienen de CampoPrecio. */
+.campo {
+  width: 140px;
+  height: var(--input-alto);
+}
+
+.cambios {
+  margin: 0;
+  padding-left: var(--esp-5);
+}

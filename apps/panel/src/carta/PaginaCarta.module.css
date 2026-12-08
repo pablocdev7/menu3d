@@ -1,0 +1,100 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+}
+
+.publicar {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.pendientes {
+  font: var(--texto-cuerpo-chico);
+  color: var(--color-texto-secundario);
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: var(--esp-4) var(--esp-1);
+  font: var(--texto-cuerpo);
+  color: var(--color-texto-secundario);
+}
+
+.estadoTitulo {
+  font: var(--texto-titulo-tarjeta);
+  color: var(--color-texto);
+}
+
+/* Barra "N cambios sin publicar + Publicar": solo en celular, sobre las pestañas. */
+.barraFlotante {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .pagina {
+    gap: var(--esp-3);
+  }
+
+  /* En celular, publicar va en la barra flotante. */
+  .publicar,
+  .soloEscritorio {
+    display: none;
+  }
+
+  /* Lugar para que la barra no tape el último plato. */
+  .conBarra {
+    padding-bottom: 64px;
+  }
+
+  .barraFlotante {
+    position: fixed;
+    right: var(--esp-4);
+    bottom: calc(
+      max(var(--pestanas-alto), 50px + env(safe-area-inset-bottom)) + 10px
+    );
+    left: var(--esp-4);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+    border-radius: var(--radio-xl);
+    background: var(--color-superficie);
+    box-shadow: var(--sombra-flotante);
+  }
+
+  .barraTexto {
+    flex: 1;
+    font: var(--texto-cuerpo-chico);
+    color: var(--color-texto-2);
+  }
+
+  .barraBoton {
+    height: 36px;
+    padding: 0 var(--esp-4);
+    border: 0;
+    border-radius: 18px;
+    background: var(--color-marca);
+    color: var(--color-sobre-marca);
+    font: var(--texto-cuerpo-fuerte);
+    cursor: pointer;
+  }
+
+  .barraBoton:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}

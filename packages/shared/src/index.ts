@@ -54,3 +54,20 @@ export type {
   Sesion,
   Usuario,
 } from "./panel/sesion.js";
+export {
+  aplicarBorrador,
+  BORRADOR_VACIO,
+  BorradorSchema,
+  CambioPlatoSchema,
+  cambioGrande,
+  contarCambios,
+  estadoPlato,
+  parsearPrecioPesos,
+  registrarCambio,
+} from "./panel/borrador.js";
+export type {
+  Borrador,
+  CambioPlato,
+  EstadoPlato,
+  ResultadoPrecio,
+} from "./panel/borrador.js";

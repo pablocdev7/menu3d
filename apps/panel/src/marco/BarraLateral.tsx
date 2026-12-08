@@ -5,6 +5,7 @@ import a11y from "../estilos/accesibilidad.module.css";
 import { itemsVisibles } from "../logica/navegacion.js";
 import { ETIQUETA_ROL, iniciales, inicialLocal } from "../logica/textos.js";
 import estilos from "./BarraLateral.module.css";
+import { MenuDemo } from "./MenuDemo.js";
 
 const ID_BARRA = "barra-lateral";
 
@@ -92,11 +93,7 @@ export function BarraLateral({
           <span className={estilos.usuarioNombre}>{usuario.nombre}</span>
           <span className={estilos.usuarioRol}>{ETIQUETA_ROL[rol]}</span>
         </span>
-        {esDemo && !plegada && (
-          <span className={estilos.chipDemo} title="Datos de ejemplo">
-            Demo
-          </span>
-        )}
+        {esDemo && !plegada && <MenuDemo />}
       </div>
     </nav>
   );

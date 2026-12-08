@@ -1,6 +1,6 @@
-# Decisiones sobre el diseño del panel (7-dic-2026)
+# Decisiones sobre el diseño del panel (7-dic-2026, actualizado 8-dic)
 
-Ajustes a `DISENO-PANEL.md` acordados en la conversación de desarrollo. Donde este documento y el diseño no coinciden, vale este. Hay que llevarlos al lienzo de diseño.
+Ajustes a `claude/DISENO-PANEL.md` acordados en la conversación de desarrollo. Donde este documento y el diseño no coinciden, vale este. Hay que llevarlos al lienzo de diseño.
 
 ## Roles (máximo 3)
 Reemplazan a "Dueño / Encargado / Supervisor del grupo". El Supervisor desaparece: el dueño de varios locales ya ve todo.
@@ -8,11 +8,11 @@ Reemplazan a "Dueño / Encargado / Supervisor del grupo". El Supervisor desapare
 | Acción | Dueño | Encargado | Colaborador |
 |---|---|---|---|
 | Ver Inicio y Carta | Sí | Sí | Sí |
+| Ver Equipo | Sí | Sí | Sí (solo "Tu cuenta", para cerrar sesión) |
 | Marcar sin stock y publicar | Sí | Sí | Sí |
 | Cambiar precios | Sí | Sí | No |
 | Pedir platos nuevos y correcciones, revisar videos | Sí | Sí | No |
 | Ver Datos | Sí (todos sus locales) | Sí (su local) | No |
-| Ver Equipo | Sí | Sí | Sí (solo "Tu cuenta": cerrar sesión) |
 | Invitar y quitar encargados | Sí | No | No |
 | Invitar y quitar colaboradores | Sí | Sí | No |
 | Multilocal (`/locales`) | Si tiene más de un local | No | No |
@@ -20,7 +20,7 @@ Reemplazan a "Dueño / Encargado / Supervisor del grupo". El Supervisor desapare
 - El caso de uso es una cadena: el dueño tiene 4 o 5 locales y los mira a todos. La operación diaria la hacen los encargados de cada local.
 - En un local chico, el dueño hace todo él mismo, y por eso también puede operar.
 - Los roles son por local (usuario × local × rol). El límite por rol sale del plan (provisorio: 3).
-- El colaborador solo ve Inicio, Carta y Equipo. En Carta solo cambia el stock; en Equipo solo ve "Tu cuenta" (cerrar sesión).
+- El colaborador ve Inicio, Carta y Equipo. En Carta solo cambia el stock; en Equipo solo ve su cuenta.
 
 ## Sin stock: las dos opciones, por local
 - `modoSinStock`: `mostrar` (el plato queda en la carta en gris, con "Sin stock") u `ocultar` (no aparece).

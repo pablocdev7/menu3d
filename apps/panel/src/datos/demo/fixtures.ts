@@ -21,11 +21,16 @@ const belgrano: LocalResumen = {
   barrio: "Belgrano",
 };
 
-// Por ahora los dos locales comparten la carta. Se usa cuando se sume el área Carta.
-export const cartasDemo: Readonly<Record<string, Carta>> = {
-  [palermo.slug]: carta,
-  [belgrano.slug]: carta,
-};
+// La carta inicial de cada local: la de ejemplo, con el slug del local.
+export const cartasDemo: Readonly<Record<string, Carta>> = Object.fromEntries(
+  [palermo, belgrano].map((local) => [
+    local.slug,
+    CartaSchema.parse({
+      ...carta,
+      local: { ...carta.local, slug: local.slug },
+    }),
+  ]),
+);
 
 // Laura G., dueña de los dos locales, con el plan Carta + Datos.
 export const sesionDemo: Sesion = {

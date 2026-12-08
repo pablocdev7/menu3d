@@ -30,16 +30,6 @@ export function PaginaInicio() {
   );
 }
 
-export function PaginaCarta() {
-  return (
-    <TituloPagina
-      titulo="Carta"
-      subtituloEnCelular={false}
-      subtitulo="Cambiá precios y stock. Nada se ve en la carta hasta que publicás."
-    />
-  );
-}
-
 export function PaginaNuevoPlato() {
   return (
     <TituloPagina

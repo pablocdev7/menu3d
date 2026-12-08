@@ -9,79 +9,81 @@
   /* ---------- Tipografía ----------
      Fuente del sistema: en iPhone/Mac se ve San Francisco (SF Pro),
      en Windows Segoe UI, en Android Roboto. Costo 0, carga 0. */
-  --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  --fuente:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Segoe UI", Roboto, sans-serif;
 
   /* Escala tipográfica: tamaño / peso / interlineado */
-  --texto-titulo-grande: 700 34px/1.15 var(--fuente);   /* h1 en escritorio */
-  --texto-titulo-grande-movil: 700 30px/1.15 var(--fuente);   /* h1 en celular */
-  --texto-titulo-pagina: 700 28px/1.2 var(--fuente);     /* ingreso, cifra destacada en Datos */
-  --texto-titulo-seccion: 700 20px/1.25 var(--fuente);   /* "Tus pedidos de platos" */
-  --texto-titulo-tarjeta: 700 17px/1.3 var(--fuente);    /* títulos de tarjetas */
-  --texto-cuerpo-fuerte: 600 15px/1.4 var(--fuente);     /* nombres de platos, botones */
+  --texto-titulo-grande: 700 34px/1.15 var(--fuente); /* h1 en escritorio */
+  --texto-titulo-grande-movil: 700 30px/1.15 var(--fuente); /* h1 en celular */
+  --texto-titulo-pagina: 700 28px/1.2 var(--fuente); /* ingreso, cifra destacada en Datos */
+  --texto-titulo-seccion: 700 20px/1.25 var(--fuente); /* "Tus pedidos de platos" */
+  --texto-titulo-tarjeta: 700 17px/1.3 var(--fuente); /* títulos de tarjetas */
+  --texto-cuerpo-fuerte: 600 15px/1.4 var(--fuente); /* nombres de platos, botones */
   --texto-cuerpo: 400 15px/1.45 var(--fuente);
   --texto-cuerpo-chico: 400 14px/1.4 var(--fuente);
-  --texto-secundario: 400 13px/1.4 var(--fuente);        /* ayudas, subtítulos */
-  --texto-etiqueta: 600 13px/1.3 var(--fuente);          /* labels de formularios */
-  --texto-mini: 400 12px/1.35 var(--fuente);             /* notas, chips de rol */
-  --texto-pestana: 600 10px/1.2 var(--fuente);           /* barra de pestañas del celular */
-  --tracking-titulos: -0.02em;                           /* solo títulos grandes */
-  --input-tamano-movil: 16px;                            /* 16px mínimo en inputs del celular: evita el zoom automático de iOS */
+  --texto-secundario: 400 13px/1.4 var(--fuente); /* ayudas, subtítulos */
+  --texto-etiqueta: 600 13px/1.3 var(--fuente); /* labels de formularios */
+  --texto-mini: 400 12px/1.35 var(--fuente); /* notas, chips de rol */
+  --texto-pestana: 600 10px/1.2 var(--fuente); /* barra de pestañas del celular */
+  --tracking-titulos: -0.02em; /* solo títulos grandes */
+  --input-tamano-movil: 16px; /* 16px mínimo en inputs del celular: evita el zoom automático de iOS */
 
   /* ---------- Colores: base ---------- */
-  --color-fondo: #F2F2F7;            /* fondo general (gris agrupado de iOS) */
-  --color-superficie: #FFFFFF;       /* tarjetas, listas, formularios */
-  --color-barra-lateral: #E9E9EE;    /* sidebar de escritorio */
-  --color-barra-pestanas: #F9F9FB;   /* tab bar del celular */
-  --color-control: #E3E3E8;          /* fondo de buscador y control segmentado */
-  --color-control-suave: #EEEEF0;    /* botón secundario */
+  --color-fondo: #f2f2f7; /* fondo general (gris agrupado de iOS) */
+  --color-superficie: #ffffff; /* tarjetas, listas, formularios */
+  --color-barra-lateral: #e9e9ee; /* sidebar de escritorio */
+  --color-barra-pestanas: #f9f9fb; /* tab bar del celular */
+  --color-control: #e3e3e8; /* fondo de buscador y control segmentado */
+  --color-control-suave: #eeeef0; /* botón secundario */
 
   /* ---------- Colores: texto ---------- */
-  --color-texto: #1C1C1E;
-  --color-texto-2: #3A3A3C;          /* párrafos dentro de tarjetas */
-  --color-texto-secundario: #6E6E73; /* ayudas, fechas, subtítulos (pasa 4.5:1 sobre blanco y sobre el fondo) */
-  --color-texto-inactivo: #8A8A8E;   /* pestaña no seleccionada (ícono + texto) */
-  --color-texto-deshabilitado: #AEAEB2;
+  --color-texto: #1c1c1e;
+  --color-texto-2: #3a3a3c; /* párrafos dentro de tarjetas */
+  --color-texto-secundario: #6e6e73; /* ayudas, fechas, subtítulos (pasa 4.5:1 sobre blanco y sobre el fondo) */
+  --color-texto-inactivo: #8a8a8e; /* pestaña no seleccionada (ícono + texto) */
+  --color-texto-deshabilitado: #aeaeb2;
 
   /* ---------- Colores: líneas ---------- */
-  --color-separador: #E5E5EA;        /* líneas entre filas */
-  --color-borde: #D1D1D6;            /* bordes de inputs y chips */
-  --color-borde-fuerte: #C7C7CC;     /* borde punteado de subir fotos, flechas › */
-  --color-borde-barra: #D8D8DD;
+  --color-separador: #e5e5ea; /* líneas entre filas */
+  --color-borde: #d1d1d6; /* bordes de inputs y chips */
+  --color-borde-fuerte: #c7c7cc; /* borde punteado de subir fotos, flechas › */
+  --color-borde-barra: #d8d8dd;
 
   /* ---------- Colores: marca (bordó vino) ---------- */
-  --color-marca: #8E2A3B;            /* botón principal, ítem activo, links */
-  --color-marca-hover: #6E1F2D;
-  --color-marca-suave: #F7EEF0;      /* fondo de "precio cambiado", chip Dueña */
-  --color-marca-suave-2: #F2E6E8;    /* botón "Revisar", números de pasos */
-  --color-marca-grafico: #D9C2C6;    /* barras no destacadas de gráficos */
-  --color-marca-ranking: #C9A7AD;    /* barras secundarias del ranking */
-  --color-sobre-marca: #FFFFFF;
+  --color-marca: #8e2a3b; /* botón principal, ítem activo, links */
+  --color-marca-hover: #6e1f2d;
+  --color-marca-suave: #f7eef0; /* fondo de "precio cambiado", chip Dueña */
+  --color-marca-suave-2: #f2e6e8; /* botón "Revisar", números de pasos */
+  --color-marca-grafico: #d9c2c6; /* barras no destacadas de gráficos */
+  --color-marca-ranking: #c9a7ad; /* barras secundarias del ranking */
+  --color-sobre-marca: #ffffff;
 
   /* ---------- Colores: estados ---------- */
-  --color-exito: #34C759;            /* interruptor encendido, paso publicado, ícono */
-  --color-exito-texto: #248A3D;      /* "+12%", "Publicado" (versión legible sobre blanco) */
-  --color-exito-texto-2: #1E7A36;    /* texto del chip Encargado */
-  --color-exito-fondo: #E8F6EC;
-  --color-peligro: #C4372B;          /* "Sin stock", "Quitar acceso", "Cerrar sesión", "−8%" */
-  --color-aviso: #FF9500;            /* ícono naranja */
-  --color-aviso-texto: #8A4B00;
-  --color-aviso-fondo: #FFF4E5;
-  --color-info: #007AFF;             /* ícono azul, idioma inglés */
-  --color-info-texto: #0056B3;       /* chip Supervisor, cuadrante Enigmas */
-  --color-info-fondo: #EAF3FF;
-  --color-pro: #AF52DE;              /* todo lo del plan Datos Pro */
-  --color-pro-texto: #7A2E9E;
-  --color-pro-fondo: #F3E8FA;
+  --color-exito: #34c759; /* interruptor encendido, paso publicado, ícono */
+  --color-exito-texto: #248a3d; /* "+12%", "Publicado" (versión legible sobre blanco) */
+  --color-exito-texto-2: #1e7a36; /* texto del chip Encargado */
+  --color-exito-fondo: #e8f6ec;
+  --color-peligro: #c4372b; /* "Sin stock", "Quitar acceso", "Cerrar sesión", "−8%" */
+  --color-aviso: #ff9500; /* ícono naranja */
+  --color-aviso-texto: #8a4b00;
+  --color-aviso-fondo: #fff4e5;
+  --color-info: #007aff; /* ícono azul, idioma inglés */
+  --color-info-texto: #0056b3; /* chip Supervisor, cuadrante Enigmas */
+  --color-info-fondo: #eaf3ff;
+  --color-pro: #af52de; /* todo lo del plan Datos Pro */
+  --color-pro-texto: #7a2e9e;
+  --color-pro-fondo: #f3e8fa;
 
   /* ---------- Bordes redondeados (jerarquía: más grande = contenedor más grande) ---------- */
-  --radio-xs: 7px;     /* opción seleccionada del control segmentado */
-  --radio-sm: 8px;     /* ítems de la barra lateral, cuadradito de ícono en celular */
-  --radio-md: 10px;    /* inputs, buscador, miniaturas chicas */
-  --radio-lg: 12px;    /* listas agrupadas del celular, miniaturas de pedidos */
-  --radio-xl: 14px;    /* listas de escritorio, zona de fotos, botón principal del celular */
-  --radio-2xl: 16px;   /* tarjetas del celular */
-  --radio-3xl: 18px;   /* accesos rápidos de Inicio en escritorio */
-  --radio-4xl: 20px;   /* tarjetas de escritorio */
+  --radio-xs: 7px; /* opción seleccionada del control segmentado */
+  --radio-sm: 8px; /* ítems de la barra lateral, cuadradito de ícono en celular */
+  --radio-md: 10px; /* inputs, buscador, miniaturas chicas */
+  --radio-lg: 12px; /* listas agrupadas del celular, miniaturas de pedidos */
+  --radio-xl: 14px; /* listas de escritorio, zona de fotos, botón principal del celular */
+  --radio-2xl: 16px; /* tarjetas del celular */
+  --radio-3xl: 18px; /* accesos rápidos de Inicio en escritorio */
+  --radio-4xl: 20px; /* tarjetas de escritorio */
   --radio-pildora: 999px; /* botones de escritorio, chips, interruptor */
 
   /* ---------- Espaciado (base 4) ---------- */
@@ -93,22 +95,22 @@
   --esp-6: 24px;
   --esp-7: 28px;
   --esp-pagina-escritorio: 44px 48px; /* padding del contenido en escritorio */
-  --esp-pagina-movil: 16px;           /* margen lateral en celular */
+  --esp-pagina-movil: 16px; /* margen lateral en celular */
   --ancho-maximo-contenido: 1100px;
 
   /* ---------- Sombras (solo tres, nada más) ---------- */
-  --sombra-segmento: 0 1px 3px rgba(0, 0, 0, 0.12);     /* opción elegida del control segmentado */
-  --sombra-perilla: 0 2px 4px rgba(0, 0, 0, 0.2);       /* perilla del interruptor */
-  --sombra-flotante: 0 4px 16px rgba(0, 0, 0, 0.08);    /* barra "Publicar" del celular */
+  --sombra-segmento: 0 1px 3px rgba(0, 0, 0, 0.12); /* opción elegida del control segmentado */
+  --sombra-perilla: 0 2px 4px rgba(0, 0, 0, 0.2); /* perilla del interruptor */
+  --sombra-flotante: 0 4px 16px rgba(0, 0, 0, 0.08); /* barra "Publicar" del celular */
 
   /* ---------- Medidas fijas ---------- */
   --sidebar-ancho: 232px;
   --sidebar-ancho-plegado: 68px;
-  --pestanas-alto: 84px;          /* incluye el espacio del indicador de inicio del iPhone */
-  --toque-minimo: 44px;           /* todo lo que se toca mide al menos 44px */
+  --pestanas-alto: 84px; /* incluye el espacio del indicador de inicio del iPhone */
+  --toque-minimo: 44px; /* todo lo que se toca mide al menos 44px */
   --interruptor-ancho: 51px;
   --interruptor-alto: 31px;
-  --icono-tile-escritorio: 36px;  /* cuadradito de color con ícono */
+  --icono-tile-escritorio: 36px; /* cuadradito de color con ícono */
   --icono-tile-movil: 30px;
   --boton-alto-escritorio: 44px;
   --boton-alto-movil: 50px;
@@ -126,5 +128,7 @@
 
 /* Respetar a quien pide menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  :root { --transicion-rapida: 0ms; }
+  :root {
+    --transicion-rapida: 0ms;
+  }
 }

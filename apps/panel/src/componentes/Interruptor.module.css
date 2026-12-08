@@ -1,0 +1,38 @@
+/* Interruptor de 51×31, verde encendido y gris apagado. */
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--interruptor-ancho);
+  height: var(--interruptor-alto);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: var(--color-separador);
+  cursor: pointer;
+  transition: background var(--transicion-rapida);
+}
+
+.interruptor[aria-checked="true"] {
+  background: var(--color-exito);
+}
+
+.perilla {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-perilla);
+  transition: transform var(--transicion-rapida);
+}
+
+.interruptor[aria-checked="true"] .perilla {
+  transform: translateX(20px);
+}
+
+.interruptor:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

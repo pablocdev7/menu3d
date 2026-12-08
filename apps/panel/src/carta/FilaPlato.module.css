@@ -1,0 +1,66 @@
+/* Fila de plato: miniatura, nombre y estado, precio e interruptor.
+   Medidas de referencia-html/Escritorio-Carta y Movil-Carta. */
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nombre {
+  font: 500 15px/1.35 var(--fuente);
+}
+
+.estado {
+  font: 400 13px/1.35 var(--fuente);
+}
+
+.normal {
+  color: var(--color-texto-secundario);
+}
+
+.cambio {
+  color: var(--color-marca);
+}
+
+.peligro {
+  color: var(--color-peligro);
+}
+
+/* Sin stock: miniatura y nombre al 45%, como en el diseño. */
+.sinStock .atenuable {
+  opacity: 0.45;
+}
+
+.atenuable {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.textos .atenuable {
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  .fila {
+    gap: 10px;
+    min-height: 54px;
+  }
+
+  .nombre {
+    overflow: hidden;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .estado {
+    font-size: 12px;
+  }
+}

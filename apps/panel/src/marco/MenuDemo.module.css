@@ -1,0 +1,42 @@
+.chip {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 2px var(--esp-2);
+  border: 0;
+  border-radius: var(--radio-pildora);
+  background: var(--color-superficie);
+  color: var(--color-texto-secundario);
+  font: 600 11px/1.3 var(--fuente);
+  cursor: pointer;
+}
+
+/* El popover vive en la capa superior: se ubica abajo a la izquierda,
+   encima del usuario de la barra lateral. Borde en vez de sombra. */
+.menu {
+  position: fixed;
+  inset: auto auto 64px var(--esp-3);
+  margin: 0;
+  padding: var(--esp-1);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  height: var(--toque-minimo);
+  padding: 0 var(--esp-3);
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto);
+  font: 400 14px/1 var(--fuente);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.opcion:hover {
+  background: var(--color-fondo);
+}

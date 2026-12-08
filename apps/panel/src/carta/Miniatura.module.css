@@ -1,0 +1,24 @@
+/* Miniatura de 40px (radio 9) en escritorio y 34px (radio 8) en celular. */
+.miniatura {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.bloque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-sobre-marca);
+  font: 600 15px/1 var(--fuente);
+}
+
+@media (max-width: 767.98px) {
+  .miniatura {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radio-sm);
+  }
+}

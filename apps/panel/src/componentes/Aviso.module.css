@@ -1,0 +1,43 @@
+/* Aviso flotante ("Cambios publicados"). Arriba al centro en escritorio;
+   en celular, encima de la barra de pestañas. */
+.zona {
+  position: fixed;
+  top: var(--esp-6);
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--radio-xl);
+  background: var(--color-superficie);
+  box-shadow: var(--sombra-flotante);
+  font: var(--texto-cuerpo-fuerte);
+}
+
+.punto {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radio-pildora);
+  background: var(--color-exito);
+}
+
+.error .punto {
+  background: var(--color-peligro);
+}
+
+@media (max-width: 767.98px) {
+  .zona {
+    top: auto;
+    bottom: calc(
+      max(var(--pestanas-alto), 50px + env(safe-area-inset-bottom)) + 12px
+    );
+  }
+}
